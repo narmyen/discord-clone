@@ -28,7 +28,7 @@ export default function RootLayout({
         <body
           className={cn(
             font.variable,
-            "bg-white dark:bg-[#313338]"
+            "h-screen bg-white dark:bg-[#313338]"
           )}
         >
           <ThemeProvider
