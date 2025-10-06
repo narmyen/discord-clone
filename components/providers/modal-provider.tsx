@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react';
-import CreateSeverModal from '../modals/create-server-modal'
+import CreateSeverModal from '@/components/modals/create-server-modal'
+import InviteModal from '@/components/modals/invite-modal';
 
 const ModalProvider = () => {
   const [isMounted, setIsMounted] = useState(false);
@@ -17,6 +18,7 @@ const ModalProvider = () => {
   return (
     <div>
       <CreateSeverModal />
+      <InviteModal/>
     </div>
   )
 }
