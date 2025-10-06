@@ -12,7 +12,6 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components//ui/button'
 import FileUpload from '@/components//file-upload'
 import { useRouter } from 'next/navigation'
-import { UserButton } from '@clerk/nextjs'
 
 
 const formSchema = z.object({

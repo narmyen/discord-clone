@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { cn } from "@/lib/utils";
 import { ClerkProvider } from "@clerk/nextjs";
+import ModalProvider from "@/components/providers/modal-provider";
 
 
 const font = Inter({
@@ -38,6 +39,7 @@ export default function RootLayout({
             storageKey="discord-clone-theme"
             disableTransitionOnChange
           >
+            <ModalProvider/>
             {children}
           </ThemeProvider>
 
