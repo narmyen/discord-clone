@@ -36,7 +36,7 @@ const ServerHeader = ({ server, role }: ServerHeaderProps) => {
         {isModerator && (
           <DropdownMenuItem
             className="text-indigo-600 dark:text-indigo-400 px-3 py-2 text-sm cursor-pointer"
-            onClick={()=>onOpen("invite", { server })}
+            onClick={() => onOpen("invite", { server })}
           >
             Invite people
             <UserPlus className="h-4 w-4 ml-auto" />
@@ -44,6 +44,7 @@ const ServerHeader = ({ server, role }: ServerHeaderProps) => {
         )}
         {isAdmin && (
           <DropdownMenuItem
+            onClick={() => onOpen("editServer", { server })}
             className=" px-3 py-2 text-sm cursor-pointer"
           >
             Server Setting

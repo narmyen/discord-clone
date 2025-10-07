@@ -5,9 +5,10 @@ import { redirect } from "next/navigation"
 
 const ServerIdLayout = async ({ children, params }: {
   children: React.ReactNode
-  params: { serverId: string }
+  params: Promise<{ serverId: string }>
 }) => {
   const profile = await currentProfile()
+  const { serverId } = await params;
 
   if (!profile) {
     return redirect("/sign-in")
@@ -15,7 +16,7 @@ const ServerIdLayout = async ({ children, params }: {
 
   const server = await db.server.findUnique({
     where: {
-      id: params.serverId,
+      id: serverId,
       members: {
         some: {
           profileId: profile.id
@@ -32,7 +33,7 @@ const ServerIdLayout = async ({ children, params }: {
     <div className="h-full">
       <div 
         className="hidden md:flex h-full w-60 z-20 flex-col fixed inset-y-0">
-        <ServerSidebar serverId={params && params.serverId}/>
+        <ServerSidebar serverId={serverId}/>
       </div>
 
       <main className="h-full md:pl-60">
