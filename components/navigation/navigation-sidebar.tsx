@@ -46,7 +46,7 @@ const NavigationSidebar = async () => {
       <div className='pb-3 mt-auto flex flex-col items-center space-y-4'>
         <ModeToggle/>
         <UserButton 
-          afterSignOutUrl='/'
+          afterSignOutUrl='/sign-in'
           appearance={{
             elements: {
               avatarBox: 'w-[48px] h-[48px]',

@@ -16,8 +16,8 @@ import { useRouter } from 'next/navigation'
 
 const roleIconMap = {
   "GUEST": null,
-  "MODERATOR": <ShieldCheck className='h-4 w-4 ml-2 text-indigo-500'/>,
-  "ADMIN": <ShieldAlert className='h-4 w-4 ml-2 text-rose-500'/>
+  "MODERATOR": <ShieldCheck className='h-4 w-4 ml-2 text-indigo-500' />,
+  "ADMIN": <ShieldAlert className='h-4 w-4 ml-2 text-rose-500' />
 }
 
 const MembersModal = () => {
@@ -27,6 +27,30 @@ const MembersModal = () => {
 
   const isModalOpen = isOpen && type === "members";
   const { server } = data as { server: ServerWithMembersWithProfiles };
+
+
+  const onKick = async (memberId: string) => {
+    try {
+      setLoadingId(memberId);
+
+      const url = qs.stringifyUrl({
+        url: `/api/members/${memberId}`,
+        query: {
+          serverId: server?.id
+        }
+      })
+
+      const response = await axios.delete(url);
+
+      router.refresh()
+      onOpen("members", { server: response.data })
+
+    } catch (error) {
+      console.log(error)
+    } finally {
+      setLoadingId("")
+    }
+  }
 
   const onRoleChange = async (memberId: string, role: MemberRole) => {
     try {
@@ -43,9 +67,9 @@ const MembersModal = () => {
 
       onOpen("members", { server: response.data })
 
-    }catch(error) {
+    } catch (error) {
       console.log(error)
-    }finally{
+    } finally {
       setLoadingId('')
     }
   }
@@ -82,34 +106,34 @@ const MembersModal = () => {
                 <div className='ml-auto'>
                   <DropdownMenu>
                     <DropdownMenuTrigger>
-                      <MoreVertical className='h-4 w-4 text-zinc-500 cursor-pointer'/>
+                      <MoreVertical className='h-4 w-4 text-zinc-500 cursor-pointer' />
                     </DropdownMenuTrigger>
                     <DropdownMenuContent side='left'>
                       <DropdownMenuSub>
                         <DropdownMenuSubTrigger
                           className='flex items-center'
                         >
-                          <ShieldQuestion className='w-4 h-4 mr-2'/>
+                          <ShieldQuestion className='w-4 h-4 mr-2' />
                           <span>Role</span>
                         </DropdownMenuSubTrigger>
 
                         <DropdownMenuPortal>
                           <DropdownMenuSubContent>
-                            <DropdownMenuItem onClick={()=>onRoleChange(member.id, "GUEST")}>
-                              <Shield className='w-4 h-4 mr-2'/>
+                            <DropdownMenuItem onClick={() => onRoleChange(member.id, "GUEST")}>
+                              <Shield className='w-4 h-4 mr-2' />
                               Guest
 
                               {member.role === "GUEST" && (
-                                <Check className='h-4 w-4 ml-auto'/>
+                                <Check className='h-4 w-4 ml-auto' />
                               )}
                             </DropdownMenuItem>
 
-                            <DropdownMenuItem onClick={()=>onRoleChange(member.id, "MODERATOR")}>
-                              <ShieldCheckIcon className='w-4 h-4 mr-2'/>
+                            <DropdownMenuItem onClick={() => onRoleChange(member.id, "MODERATOR")}>
+                              <ShieldCheckIcon className='w-4 h-4 mr-2' />
                               Moderator
 
                               {member.role === "MODERATOR" && (
-                                <Check className='h-4 w-4 ml-auto'/>
+                                <Check className='h-4 w-4 ml-auto' />
                               )}
                             </DropdownMenuItem>
 
@@ -118,10 +142,10 @@ const MembersModal = () => {
 
                       </DropdownMenuSub>
 
-                      <DropdownMenuSeparator/>
+                      <DropdownMenuSeparator />
 
-                      <DropdownMenuItem>
-                        <Gavel className='h-4 w-4 mr-2'/>
+                      <DropdownMenuItem onClick={() => { onKick(member.id) }}>
+                        <Gavel className='h-4 w-4 mr-2' />
                         Kick
                       </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -130,7 +154,7 @@ const MembersModal = () => {
               )}
 
               {loadingId === member.id && (
-                <Loader className='animate-spin text-zinc-500 ml-auto w-4 h-4 '/>
+                <Loader className='animate-spin text-zinc-500 ml-auto w-4 h-4 ' />
               )}
             </div>
           ))}
