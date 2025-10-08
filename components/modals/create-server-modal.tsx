@@ -7,7 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import axios from 'axios'
 
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components//ui/dialog'
-import { Form, FormControl, FormField, FormItem, FormLabel } from '@/components//ui/form'
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components//ui/form'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components//ui/button'
 import FileUpload from '@/components//file-upload'
@@ -84,6 +84,7 @@ const CreateSeverModal = () => {
                           onChange={field.onChange}
                         />
                       </FormControl>
+                      <FormMessage />
                     </FormItem>
                   )}
                 />
@@ -103,6 +104,7 @@ const CreateSeverModal = () => {
                         {...field}
                       />
                     </FormControl>
+                    <FormMessage />
                   </FormItem>
                 )}
               />
