@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -37,7 +37,8 @@ const formSchema = z.object({
 })
 
 const CreateChannelModal = () => {
-  const { isOpen, onClose, type } = useModal();
+  const { isOpen, onClose, type, data } = useModal();
+  const { channelType } = data;
   const router = useRouter();
   const params = useParams();
 
@@ -50,6 +51,14 @@ const CreateChannelModal = () => {
       type: CannelType.TEXT
     }
   });
+
+  useEffect(()=>{
+    if(channelType){
+      form.setValue("type", channelType)
+    } else {
+      form.setValue("type", CannelType.TEXT)
+    }
+  },[channelType, form])
 
   const loading = form.formState.isSubmitting;
 

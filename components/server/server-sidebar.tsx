@@ -7,21 +7,25 @@ import ServerHeader from './server-header';
 import { ScrollArea } from '../ui/scroll-area';
 import ServerSearch from './server-search';
 import { Hash, Mic, ShieldAlert, ShieldCheck, Video } from 'lucide-react';
+import { Separator } from '../ui/separator';
+import ServerSection from './server-section';
+import ServerChannel from './server-channel';
+import ServerMember from './server-member';
 
 interface ServerSidebarProps {
   serverId: string
 }
 
 const iconMap = {
-  [CannelType.TEXT]: <Hash className='mr-2 h-4 w-4'/>,
-  [CannelType.AUDIO]: <Mic className='mr-2 h-4 w-4'/>,
-  [CannelType.VIDEO]: <Video className='mr-2 h-4 w-4'/>,
+  [CannelType.TEXT]: <Hash className='mr-2 h-4 w-4' />,
+  [CannelType.AUDIO]: <Mic className='mr-2 h-4 w-4' />,
+  [CannelType.VIDEO]: <Video className='mr-2 h-4 w-4' />,
 }
 
 const roleIconMap = {
   [MemberRole.GUEST]: null,
-  [MemberRole.MODERATOR]: <ShieldCheck className='h-4 w-4 mr-2 text-indigo-500'/>,
-  [MemberRole.ADMIN]: <ShieldAlert className='h-4 w-4 mr-2 text-rose-500'/>
+  [MemberRole.MODERATOR]: <ShieldCheck className='h-4 w-4 mr-2 text-indigo-500' />,
+  [MemberRole.ADMIN]: <ShieldAlert className='h-4 w-4 mr-2 text-rose-500' />
 }
 
 const ServerSidebar = async ({ serverId }: ServerSidebarProps) => {
@@ -70,7 +74,7 @@ const ServerSidebar = async ({ serverId }: ServerSidebarProps) => {
 
         <div className='mt-2'>
 
-          <ServerSearch data = {[
+          <ServerSearch data={[
             {
               label: "Text Channel",
               type: "channel",
@@ -107,9 +111,113 @@ const ServerSidebar = async ({ serverId }: ServerSidebarProps) => {
                 icon: roleIconMap[member.role]
               }))
             },
-          ]}/>
+          ]} />
 
         </div>
+        <Separator className='bg-zinc-200 dark:bg-zinc-700 rounded-md my-2' />
+        {
+          !!textChannel?.length && (
+            <div className='mb-2'>
+              <ServerSection
+                sectionType='channel'
+                channelType={CannelType.TEXT}
+                role={role}
+                label="Text Channels"
+              />
+
+              <div className='space-y-[2px]'>
+                {
+                  textChannel.map(channel => (
+                    <ServerChannel
+                      key={channel.id}
+                      channel={channel}
+                      server={server}
+                      role={role}
+                    />
+                  ))
+                }
+              </div>
+
+            </div>
+          )
+        }
+
+        {
+          !!audioChannel?.length && (
+            <div className='mb-2'>
+              <ServerSection
+                sectionType='channel'
+                channelType={CannelType.AUDIO}
+                role={role}
+                label="Voice Channels"
+              />
+
+              <div className='space-y-[2px]'>
+                {
+                  audioChannel.map(channel => (
+                    <ServerChannel
+                      key={channel.id}
+                      channel={channel}
+                      server={server}
+                      role={role}
+                    />
+                  ))
+                }
+              </div>
+            </div>
+          )
+        }
+
+        {
+          !!videoChannel?.length && (
+            <div className='mb-2'>
+              <ServerSection
+                sectionType='channel'
+                channelType={CannelType.VIDEO}
+                role={role}
+                label="Video Channels"
+              />
+              <div className='space-y-[2px]'>
+                {
+                  videoChannel.map(channel => (
+                    <ServerChannel
+                      key={channel.id}
+                      channel={channel}
+                      server={server}
+                      role={role}
+                    />
+                  ))
+                }
+              </div>
+            </div>
+          )
+        }
+
+        {
+          !!members?.length && (
+            <div className='mb-2'>
+              <ServerSection
+                sectionType='member'
+                role={role}
+                label="Members"
+                server={server}
+              />
+
+              <div className='space-y-[2px]'>
+                {
+                  members.map(member => (
+                    <ServerMember 
+                      key={member.id} 
+                      member={member}
+                      server={server}
+                    />
+                  ))
+                }
+              </div>
+
+            </div>
+          )
+        }
 
       </ScrollArea>
     </div>
