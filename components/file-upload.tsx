@@ -13,7 +13,6 @@ interface FileUploadProps {
 }
 
 const FileUpload = ({ onChange, value, endpoint }: FileUploadProps) => {
-  // เก็บเมทาดาต้าไว้สำหรับ “แสดงผล” ให้ถูกประเภท
   const [meta, setMeta] = useState<{ name?: string; type?: string } | null>(null);
 
   const isPdf =
