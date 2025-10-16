@@ -15,6 +15,7 @@ import { Button } from "../ui/button";
 import qs from "query-string";
 import axios from "axios";
 import { useModal } from "@/hooks/use-modal-store";
+import { useParams, useRouter } from "next/navigation";
 
 interface ChatItemProps {
   id: string;
@@ -54,6 +55,8 @@ const ChatItem = ({
   socketUrl,
   socketQuery
 }: ChatItemProps) => {
+  const router = useRouter();
+  const params = useParams()
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -76,6 +79,14 @@ const ChatItem = ({
 
     return () => window.removeEventListener("keydown", handleKeyDown)
   }, [])
+
+  const memberClick = () => {
+    if(member.id === currentMember.id) {
+      return 
+    }
+
+    router.push(`/servers/${params?.serverId}/conversations/${member.id}`)
+  }
 
   const onSubmit = async (value: z.infer<typeof formSchema>) => {
     try {
@@ -121,6 +132,7 @@ const ChatItem = ({
         className="group flex gap-x-2 items-start w-full"
       >
         <div
+          onClick={memberClick}
           className="cursor-pointer hover:drop-shadow-md transition "
         >
 
@@ -133,7 +145,7 @@ const ChatItem = ({
         >
           <div className="flex items-center gap-x-2">
             <div className="flex items-center">
-              <p className="font-semibold text-sm hover:underline cursor-pointer">
+              <p onClick={memberClick} className="font-semibold text-sm hover:underline cursor-pointer">
                 {member.profile.name}
               </p>
               <ActionTooltips label={member.role}>

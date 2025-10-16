@@ -7,6 +7,7 @@ import { Loader, ServerCrash } from "lucide-react";
 import { Fragment } from "react";
 import ChatItem from "./chat-item";
 import { format } from "date-fns"
+import { useChatSocket } from "@/hooks/use-chat-socket";
 
 const DATE_FORMAT = "d MMM yyy, HH:mm";
 
@@ -40,6 +41,8 @@ const ChatMessage = ({
   type
 }: ChatMessageProps) => {
   const queryKey = `chat:${chatId}`
+  const addKey = `chat:${chatId}:message`;
+  const updateKey = `chat:${chatId}:message:update`;
 
   const {
     data,
@@ -53,6 +56,12 @@ const ChatMessage = ({
     paramKey,
     paramValue
   });
+
+  useChatSocket({
+    queryKey, 
+    addKey,
+    updateKey
+  })
 
 
   if (status === "pending") {
